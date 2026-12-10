@@ -1,0 +1,30 @@
+---
+interface Props { full?: boolean; image?: string }
+const { full = false, image = '/images/product.png' } = Astro.props;
+---
+<div class:list={['product', { 'product-full': full }]}>
+  <div class="product-gallery">
+    <a href={full ? image : '/shop/p/da-buggah-smackah'} aria-label="View Da Buggah Smackah"><img id={full ? 'product-photo' : undefined} src={image} alt="Da Buggah Smackah silicone paddle and spiked head" width="1024" height="1536" loading="lazy" /></a>
+    {full && <div class="gallery-thumbnails"><button type="button" data-product-image="/images/product.png" aria-label="Show Smackah" aria-pressed="true"><img src="/images/product.png" width="64" height="88" alt="Smackah" /></button><button type="button" data-product-image="/images/holder.png" aria-label="Show included holder" aria-pressed="false"><img src="/images/holder.png" width="64" height="88" alt="Holder" /></button></div>}
+  </div>
+  <div class="product-info">
+    {full ? <h1>Da Buggah Smackah</h1> : <h3><a href="/shop/p/da-buggah-smackah">Da Buggah Smackah</a></h3>}
+    <p class="price">$26.99</p>
+    <p>The ultimate weapon against creepy crawlers. Premium silicone construction that's easy to clean and built to last through thousands of smacks. Supah pokey head so dem buggahs can't hide nowhere — in cracks, corners, and drawers.</p>
+    {full && <label class="quantity-label" for="product-quantity">Quantity:<input id="product-quantity" name="quantity" type="number" min="1" max="99" step="1" value="1" /></label>}
+    <button type="button" class="button" data-add-to-cart>{full ? 'Add To Cart' : 'Add to cart'}</button>
+    <p class="add-feedback" role="status"></p>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-product-image]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const photo = document.querySelector<HTMLImageElement>('#product-photo');
+      if (!photo || !button.dataset.productImage) return;
+      photo.src = button.dataset.productImage;
+      photo.alt = button.querySelector('img')?.alt || 'Da Buggah Smackah';
+      photo.closest('a')?.setAttribute('href', button.dataset.productImage);
+      document.querySelectorAll('[data-product-image]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    });
+  });
+</script>

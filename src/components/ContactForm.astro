@@ -1,0 +1,20 @@
+<form class="contact-form" id="contact-form">
+  <div class="name-fields"><label>First Name <small>(required)</small><input type="text" name="firstName" required autocomplete="given-name" /></label><label>Last Name <small>(required)</small><input type="text" name="lastName" required autocomplete="family-name" /></label></div>
+  <label>Email <small>(required)</small><input type="email" name="email" required autocomplete="email" /></label>
+  <label>Subject <small>(required)</small><input type="text" name="subject" required /></label>
+  <label>Message <small>(required)</small><textarea name="message" rows="6" required></textarea></label>
+  <button class="button" type="submit">Send Message</button>
+  <p class="form-status" role="status"></p>
+</form>
+<script>
+  document.querySelector<HTMLFormElement>('#contact-form')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const form = event.currentTarget as HTMLFormElement;
+    const data = new FormData(form);
+    const subject = String(data.get('subject') || 'Website enquiry');
+    const body = `${data.get('message')}\n\nFrom: ${data.get('firstName')} ${data.get('lastName')}\nEmail: ${data.get('email')}`;
+    window.location.href = `mailto:Aloha@DaBuggahSmackah.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const status = form.querySelector<HTMLElement>('.form-status');
+    if (status) status.textContent = 'Your email app will open with your message. Send it there to contact us, or email Aloha@DaBuggahSmackah.com directly.';
+  });
+</script>

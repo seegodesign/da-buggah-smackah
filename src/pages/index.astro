@@ -1,16 +1,61 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Product from '../components/Product.astro';
+import SectionMask from '../components/SectionMask.astro';
+const features = [
+  { image: 'paddle', title: 'Flat Smash Paddle', text: 'Wide 4.5" paddle for one-hit kills on open surfaces. Fast, accurate, no escape!' },
+  { image: 'spikes', title: 'Supah Pokie End', text: "Multi spiked pokie head so dem buggahs can't hide nowhere — in cracks, corners, or in da drawers." },
+  { image: 'sleep', title: 'Sleep Mo’ Bettah', text: 'No more waking up in the middle of the night chasing roaches. One smack and back to bed.' },
+  { image: 'hawaii', title: 'Designed in Hawaii', text: 'Designed and tested in Hawaii for Hawaii. Supporting local business and local problems.' },
+];
 ---
-
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <SectionMask class="hero" aria-labelledby="hero-title" shape="scalloped" layer={7}>
+    <div class="hero-grid">
+      <img class="hero-art" src="/images/hero-art.png" alt="Da Buggah Smackah — Poke ’Em • Smash ’Em • Dead ’Em! Designed in Hawaii" width="1254" height="1254" fetchpriority="high" />
+      <div class="hero-paddle"><img src="/images/smackah-horizontal.png" alt="The double-ended Da Buggah Smackah" width="1536" height="295" /></div>
+      <h1 id="hero-title">The <strong>ultimate weapon</strong> against creepy crawlers.</h1>
+      <h4 class="hero-tagline">For when da Slippah no Get em!!</h4>
+      <a class="button hero-button" href="/shop">Get Yours</a>
+    </div>
+  </SectionMask>
+  <SectionMask class="why section-yellow" shape="slanted" layer={6}>
+    <div class="container">
+      <h2><strong>Why Da Buggah Smackah?</strong></h2>
+      <div class="why-columns"><h3>We made Da Buggah Smackah because roaches in Hawaii are built different.</h3><ul><li>It’s heavy duty, just like the roaches it kills</li><li>No more getting your slippahs all messy</li><li>Its spiky end will get them in the corners and even the drawers</li></ul></div>
+      <img class="roach" src="/images/roach.png" alt="A buggah in the crosshairs" width="400" height="400" loading="lazy" />
+    </div>
+  </SectionMask>
+  <SectionMask class="built section-light" shape="scalloped" layer={5} outlined>
+    <div class="container">
+      <h2>Built to smack.</h2>
+      <p class="built-intro">If you live in Hawaii, you know the struggle. B-52 roaches aren't playing around, so your gear needs to be even tougher. We built Da Buggah Smackah because the slippah just don’t cut it.</p>
+      <p class="built-intro">We used heavy-duty silicone so it can take a real pounding, whether you're smashing it against the tile floor or the bathroom wall.</p>
+      <div class="built-display">
+      <div class="built-columns">
+        <picture class="built-paddle">
+          <source media="(max-width: 767px)" srcset="/images/smackah-diagram.png" width="1536" height="295" />
+          <img src="/images/smackah-vertical.png" alt="Solid silicone Smackah with a wide paddle, diamond grip handle, and spiked head" width="295" height="1536" loading="lazy" />
+        </picture>
+        <div class="stats"><h4><strong>Smackah Stats</strong></h4><ul><li><strong>14" Total Length:</strong> Perfect reach</li><li><strong>Wide Smash Paddle:</strong> Maximum coverage</li><li><strong>Multi Spiked Pokey Head:</strong> One-hit kills on open surfaces</li><li><strong>Durable 100% Silicone Material:</strong> Built to last</li><li><strong>Diamond Grip Handle:</strong> Textured for grip, no slip</li></ul></div>
+        <div class="built-description"><p>The handle features a diamond-grip texture because nobody has time for the swatter flying out of their hand when they're chasing a buggah at 2 AM. That 14-inch reach is the “sweet spot”—long enough so you don't have to get too close to the action, but short enough for a lightning-fast swing.</p><p>This isn't that flimsy plastic stuff like a fly swatter; this is solid engineering built to handle local problems.</p></div>
+        <div class="holder"><img src="/images/holder.png" alt="Included Smackah wall holder" width="1028" height="1530" loading="lazy" /><h4><strong>Smackah Holder</strong></h4><p>Buggah Holder included with double sided tape so you can hang on your fridge or wherever your smackah will be ready at a moment’s notice.</p></div>
+      </div>
+      </div>
+    </div>
+  </SectionMask>
+  <SectionMask class="testimonial" shape="scalloped" layer={4}><div class="container testimonial-grid"><img src="/images/logo-full.png" width="1012" height="429" alt="Da Buggah Smackah" loading="lazy" /><div><h4>Loved by locals</h4><blockquote>“I used to hate waking up to that scratching sound. Now? I just grab my Smackah and it's game over in five seconds. Best $20 I ever spent.”</blockquote><p>— Keone, Honolulu.</p></div></div></SectionMask>
+  <SectionMask class="features" shape="slanted" layer={3}>
+    <div class="container"><h2><strong>Da Buggah Smackah Features</strong></h2><p class="features-subtitle">Fast • Clean • No Escape! The ultimate weapon against creepy crawlers.</p><div class="feature-grid">{features.map((feature) => <article><img src={`/images/${feature.image}.png`} alt="" width="278" height="278" loading="lazy" /><h4><strong>{feature.title}</strong></h4><p>{feature.text}</p></article>)}</div></div>
+    <div class="marquee" aria-label="Poke ’Em • Smash ’Em • Dead ’Em! • Made with Aloha in Hawaii"><div aria-hidden="true">{[0, 1].map(() => <span>When yo slippah no get em It’s time to dead em • One smack, that’s enough • Poke ’Em • Smash ’Em • Dead ’Em! • Made with Aloha in Hawaii • No Buggah safe • </span>)}</div></div>
+  </SectionMask>
+  <SectionMask class="ready section-yellow" shape="slanted" layer={2}><div class="container"><h2><strong>Ready fo' Smack Some Buggahs?</strong></h2><h4 class="ready-subtitle">Get yours today and never let another roach escape.</h4><Product image="/images/product-transparent.png" /></div></SectionMask>
+  <SectionMask class="newsletter section-light" shape="scalloped" layer={1}><div class="newsletter-inner"><h2>Subscribe to our newsletter.</h2><p>Drop your email and get tips on bug-proofing your hale and be the first to know about new gear. Smackah 2.0 coming soon. No spam.</p><form id="newsletter-form"><label class="sr-only" for="newsletter-email">Email Address</label><input id="newsletter-email" name="email" type="email" placeholder="Email Address" required autocomplete="email" /><button class="button" type="submit">Sign Up</button><p class="form-status" role="status"></p></form></div></SectionMask>
+  <script>
+    document.querySelector<HTMLFormElement>('#newsletter-form')?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const status = document.querySelector<HTMLElement>('#newsletter-form .form-status');
+      if (status) status.textContent = 'Newsletter signup is not connected yet. Please email Aloha@DaBuggahSmackah.com to stay in touch.';
+    });
+  </script>
+</Layout>

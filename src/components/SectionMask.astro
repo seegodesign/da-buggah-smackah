@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'section'> {
+  shape: 'scalloped' | 'slanted';
+  layer: number;
+  outlined?: boolean;
+}
+
+const { shape, layer, outlined = false, class: className, style, ...attributes } = Astro.props;
+const boundary = shape === 'scalloped' ? 'M0 0 C50 100 75 100 100 100' : 'M0 100 L100 0';
+---
+<section
+  {...attributes}
+  class:list={[className, 'section-mask', `section-mask--${shape}`]}
+  style={`--section-layer:${layer};${style || ''}`}
+>
+  <slot />
+  {outlined && <svg class="section-mask-outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={boundary} fill="none" stroke="currentColor" stroke-width="12" vector-effect="non-scaling-stroke" /></svg>}
+</section>

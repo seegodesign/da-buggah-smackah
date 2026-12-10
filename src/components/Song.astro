@@ -1,0 +1,5 @@
+---
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<div class:list={['song', { 'song-compact': compact }]}><div class="song-label"><span>Jonny Digital</span><strong>Da Buggah Smackah</strong></div><audio controls preload="none" aria-label="Da Buggah Smackah by Jonny Digital" src="/da-buggah-smackah.mp3"></audio></div>

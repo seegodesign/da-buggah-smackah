@@ -1,0 +1,38 @@
+---
+const links = [['Home', '/'], ['Shop', '/shop'], ['About', '/about'], ['Contact', '/contact']];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<div class="header-shell">
+<header class="site-header">
+  <a href="/" class="brand" aria-label="Da Buggah Smackah home"><img src="/images/logo.png" alt="Da Buggah Smackah" width="1012" height="429" fetchpriority="high" /></a>
+  <nav class="desktop-nav" aria-label="Main navigation">{links.map(([label, href]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}</nav>
+  <a class="cart-link" href="/cart">Cart (<span data-cart-count>0</span>)</a>
+  <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-navigation"><span></span><span></span></button>
+  <nav id="mobile-navigation" class="mobile-nav" aria-label="Mobile navigation" hidden>{links.map(([label, href]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}</nav>
+</header>
+</div>
+<script>
+  const headerShell = document.querySelector<HTMLElement>('.header-shell');
+  function updateHeader() {
+    headerShell?.classList.toggle('is-compact', window.scrollY > 48);
+  }
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  window.addEventListener('pageshow', updateHeader);
+  updateHeader();
+
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.querySelector<HTMLElement>('#mobile-navigation');
+  function closeMenu() {
+    toggle?.setAttribute('aria-expanded', 'false');
+    toggle?.setAttribute('aria-label', 'Open menu');
+    if (menu) menu.hidden = true;
+  }
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (menu) menu.hidden = !open;
+  });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { closeMenu(); toggle.focus(); } });
+  window.matchMedia('(min-width: 768px)').addEventListener('change', closeMenu);
+</script>
